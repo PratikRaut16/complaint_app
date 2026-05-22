@@ -1,0 +1,277 @@
+/* --- Reset & Global --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+:root {
+    --primary-blue: #1C4481;
+    --bg-gray: #F2F4F7;
+    --white: #ffffff;
+    --color-blue: #3498db;
+    --color-green: #2ecc71;
+    --color-orange: #f39c12;
+    --color-dark: #34495e;
+}
+
+body {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- App Container (FIXED) --- */
+.app-container {
+    background-color: var(--bg-gray);
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    max-height: 900px;
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Stacks Header, Content, and Nav vertically */
+    overflow: hidden; /* Prevents the whole container from scrolling */
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+@media screen and (min-width: 481px) {
+    .app-container {
+        height: 90vh;
+        border-radius: 20px;
+        margin: 20px;
+    }
+}
+
+/* --- Header --- */
+.app-header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0; /* Ensures header does not shrink */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-left i {
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.header-left h1 {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.header-logo-img {
+    height: 35px;
+    width: auto;
+}
+
+/* --- Main Content (SCROLLABLE) --- */
+.content-scroll {
+    flex: 1; /* Occupies all available space between header and footer */
+    overflow-y: auto; /* Only this middle section will scroll */
+    padding: 15px;
+    background: #fff;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling for mobile */
+}
+
+/* --- Notification Cards --- */
+.notif-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 5px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Card Borders */
+.notif-card.border-blue {
+    border-left-color: var(--color-blue);
+}
+
+.notif-card.border-green {
+    border-left-color: var(--color-green);
+}
+
+.notif-card.border-orange {
+    border-left-color: var(--color-orange);
+}
+
+/* Card Header */
+.notif-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notif-header h3 {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* Card Icons */
+.icon-blue {
+    color: var(--color-blue);
+}
+
+.icon-green {
+    color: var(--color-green);
+}
+
+.icon-orange {
+    color: var(--color-orange);
+}
+
+/* Card Body */
+.notif-body p {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* Card Footer */
+.notif-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.timestamp {
+    font-size: 0.75rem;
+    color: #888;
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn-action {
+    padding: 6px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-action:active {
+    opacity: 0.8;
+}
+
+.btn-blue {
+    background-color: var(--color-blue);
+}
+
+.btn-green {
+    background-color: var(--color-green);
+}
+
+.btn-orange {
+    background-color: var(--color-orange);
+}
+
+/* --- Top Toast Alert --- */
+.toast-alert {
+    position: absolute;
+    top: -100px;
+    left: 5%;
+    width: 90%;
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-left: 4px solid var(--primary-blue);
+    z-index: 1000;
+    transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast-alert.show {
+    top: 20px;
+}
+
+.toast-icon {
+    background: var(--bg-gray);
+    color: var(--primary-blue);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-content h4 {
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.toast-content p {
+    font-size: 0.85rem;
+    color: #666;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.toast-close {
+    color: #aaa;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* --- Bottom Nav (FIXED) --- */
+.bottom-nav {
+    height: 65px;
+    background-color: var(--primary-blue);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #8faad4;
+    flex-shrink: 0; /* Prevents the nav bar from being compressed */
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+}
+
+.nav-item.active {
+    color: var(--white);
+}

@@ -1,0 +1,275 @@
+/* --- Reset & Global --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+:root {
+    --primary-blue: #1C4481;
+    --bg-gray: #F2F4F7;
+    --white: #ffffff;
+    --text-dark: #333;
+    
+    /* Status Colors */
+    --status-submitted: #4b7bc4; /* Matches the blue in your image */
+    --status-pending: #f39c12;
+    --status-resolved: #28a745;
+    --status-rejected: #d32f2f;
+}
+
+body {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    background-color: var(--bg-gray);
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    max-height: 900px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+@media screen and (min-width: 481px) {
+    .app-container { height: 90vh; border-radius: 20px; margin: 20px; }
+}
+
+/* --- Header --- */
+.app-header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header-left { display: flex; align-items: center; gap: 15px; }
+.header-left i { font-size: 1.2rem; cursor: pointer; }
+.header-left h1 { font-size: 1.1rem; font-weight: 500; }
+.header-right i { font-size: 1.2rem; opacity: 0.9; }
+
+/* --- Main Content --- */
+.content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    background-color: #f8f9fa; /* Light background behind cards */
+}
+
+/* --- New Complaint Card Design (Based on Image) --- */
+.complaint-card {
+    background-color: var(--white);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.complaint-card:active {
+    transform: scale(0.98);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dept-icon {
+    font-size: 1.5rem;
+    color: var(--primary-blue); /* Dark blue icon */
+}
+
+.complaint-id {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #222;
+}
+
+/* Status Badge */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: white;
+}
+
+.status-badge i { font-size: 0.9rem; }
+
+/* Status Modifier Classes */
+.status-badge.submitted { background-color: var(--status-submitted); }
+.status-badge.pending { background-color: var(--status-pending); }
+.status-badge.resolved { background-color: var(--status-resolved); }
+.status-badge.rejected { background-color: var(--status-rejected); }
+
+/* Divider */
+.divider {
+    height: 1px;
+    background-color: #f0f0f0;
+    margin: 15px 0 12px 0;
+}
+
+/* Card Body */
+.card-body p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 5px;
+    line-height: 1.5;
+}
+
+.bottom-spacer { height: 80px; }
+
+/* --- Bottom Nav --- */
+.bottom-nav {
+    height: 65px; background-color: var(--primary-blue); display: flex;
+    justify-content: space-around; align-items: center; color: #8faad4;
+    flex-shrink: 0; position: sticky; bottom: 0; z-index: 10;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font-size: 0.8rem; }
+.nav-item i { font-size: 1.2rem; }
+.nav-item.active { color: var(--white); }
+
+/* ... [Keep all your existing CSS above] ... */
+
+/* --- 3-Dot Menu Styles --- */
+.kebab-menu-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -10px; /* Pulls it up slightly */
+    position: relative;
+}
+
+.kebab-menu-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.kebab-menu-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    bottom: 30px; /* Opens upward so it doesn't get hidden */
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    display: none; /* Hidden initially */
+    flex-direction: column;
+    z-index: 100;
+    min-width: 120px;
+    overflow: hidden;
+}
+
+.dropdown-menu.show {
+    display: flex;
+}
+
+.dropdown-item {
+    padding: 10px 15px;
+    border: none;
+    background: none;
+    text-align: left;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dropdown-item.delete {
+    color: #d32f2f;
+}
+
+/* --- Modal Styles --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5); display: none;
+    justify-content: center; align-items: center; z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+.modal-box {
+    background-color: #fff; padding: 25px; border-radius: 12px;
+    text-align: center; width: 85%; max-width: 320px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: popIn 0.3s ease-out;
+}
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.modal-icon.warning { font-size: 3rem; color: #d32f2f; margin-bottom: 15px; }
+.modal-box h3 { margin-bottom: 10px; color: #333; }
+.modal-box p { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+.modal-actions { display: flex; gap: 10px; justify-content: center; }
+.btn-cancel { 
+    background-color: #e0e0e0; color: #333; border: none; 
+    padding: 10px 20px; border-radius: 6px; cursor: pointer; flex: 1; font-weight: 500;
+}
+.btn-confirm-delete { 
+    background-color: #d32f2f; color: white; border: none; 
+    padding: 10px 20px; border-radius: 6px; cursor: pointer; flex: 1; font-weight: 500;
+}
+
+/* Make sure the text inside the badge is white */
+.status-badge {
+    color: #ffffff;
+}
+
+/* Blue for Submitted / Open */
+.status-badge.submitted {
+    background-color: #3b82f6; /* Or var(--primary-blue) */
+}
+
+/* Orange for Pending / Assigned */
+.status-badge.pending {
+    background-color: #f59e0b; /* Or var(--status-orange) */
+}
+
+/* Green for Resolved / Closed (THIS IS THE ONE YOU ARE MISSING) */
+.status-badge.resolved {
+    background-color: #28a745; 
+}
+
+/* Red for Rejected */
+.status-badge.rejected {
+    background-color: #d32f2f; 
+}

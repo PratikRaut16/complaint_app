@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <link rel="icon" href="assets/logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fa-solid fa-arrow-left" id="back-btn"></i>
+                <h1>Notifications</h1>
+            </div>
+            <div class="header-emblem">
+                <img src="assets/logo.png" alt="Logo" class="header-logo-img">
+            </div>
+        </header>
+
+        <main class="content-scroll" id="notifications-container">
+            <div style="text-align:center; padding:40px; color:#666;">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size:2rem;"></i>
+                <p style="margin-top:10px;">Loading notifications...</p>
+            </div>
+        </main>
+
+       <nav class="bottom-nav">
+            <div class="nav-item"> <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-list-ul"></i>
+                <span>Status</span>
+            </div>
+            <div class="nav-item active"> <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+        
+        <div id="toast-alert" class="toast-alert">
+            <div class="toast-icon">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <div class="toast-content">
+                <h4>New Notification</h4>
+                <p id="toast-message">You have a new update.</p>
+            </div>
+            <div class="toast-close" id="toast-close">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </div>
+
+    </div>
+    <script src="js/config.js"></script>
+
+    <script src="js/notifications.js"></script>
+    <script src="js/global-notifications.js"></script>
+</body>
+</html>

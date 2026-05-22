@@ -1,0 +1,292 @@
+/* --- Reset & Global Variables --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+:root {
+    --primary-blue: #1C4481; /* Header & Nav Blue */
+    --status-orange: #F59331; /* Pending Status */
+    --bg-gray: #F2F4F7;       /* App Background */
+    --text-dark: #1a1a1a;
+    --text-gray: #555;
+    --white: #ffffff;
+    --marker-blue: #2B5BA5;
+}
+
+body {
+    background-color: #e0e0e0; /* Outer background for desktop view */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- App Container (Mobile Simulation) --- */
+.app-container {
+    background-color: var(--bg-gray);
+    width: 100%;
+    max-width: 480px; /* Limits width on Tablet/Desktop */
+    height: 100vh;
+    max-height: 900px;
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Stack: Header, Content, Nav */
+    overflow: hidden; /* Prevents outer body from scrolling */
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* --- Header --- */
+.app-header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0; /* Header stays at the top */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-left i {
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.header-left h1 {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.header-right i {
+    font-size: 1.5rem;
+    opacity: 0.8;
+}
+
+/* --- Main Content Area --- */
+.content-scroll {
+    flex: 1; /* Takes up all available space between header and nav */
+    overflow-y: auto; /* This area handles the scrolling */
+    padding: 15px;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling for iOS */
+}
+
+/* Status Banner */
+.status-banner {
+    background-color: var(--status-orange);
+    color: var(--white);
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+/* Cards Shared Styles */
+.card {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.card-title {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+/* Complaint Info Specifics */
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.icon-category {
+    color: #446fa8;
+    font-size: 1.2rem;
+}
+
+.info-text p {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.info-text .description {
+    margin-top: 8px;
+    font-style: italic;
+    color: var(--text-gray);
+}
+
+/* Attached Media Specifics */
+.media-container {
+    display: flex;
+    align-items: center;
+}
+
+.thumbnail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.img-placeholder {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    background: #ccc;
+}
+
+.img-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+}
+
+/* Timeline Specifics */
+.timeline {
+    padding-left: 5px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 30px;
+    padding-bottom: 25px;
+    border-left: 2px solid #ddd;
+}
+
+.timeline-item.last {
+    border-left: 2px solid transparent;
+    padding-bottom: 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -8px; 
+    top: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+}
+
+.timeline-marker.blue {
+    background-color: var(--marker-blue);
+}
+
+.timeline-marker.orange {
+    background-color: var(--status-orange);
+}
+
+.timeline-content .date {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.timeline-content .activity {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+/* Resolution & Button */
+.resolution-section {
+    background-color: transparent;
+    padding: 0 5px;
+}
+
+.res-date-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* --- Bottom Navigation Fixed --- */
+.bottom-nav {
+    height: 65px;
+    background-color: var(--primary-blue);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #8faad4; /* Inactive color */
+    flex-shrink: 0; /* Prevents the nav from being squashed */
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+}
+
+.nav-item.active {
+    color: var(--white);
+}
+
+/* --- Media Queries --- */
+@media screen and (min-width: 481px) {
+    .app-container {
+        height: 90vh;
+        border-radius: 20px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+}

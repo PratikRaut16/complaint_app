@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="css/editprofile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+<link rel="icon" href="assets/logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fa-solid fa-arrow-left" id="back-btn"></i>
+                <h1>Edit Profile</h1>
+            </div>
+            <div class="header-emblem">
+                <img src="assets/logo.png" alt="Logo" class="header-logo-img">
+            </div>
+        </header>
+
+        <main class="content-scroll">
+            
+            <div class="profile-pic-section">
+                <div class="profile-pic-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile" class="profile-img">
+                    <div class="camera-icon-badge"><i class="fa-solid fa-camera"></i></div>
+                </div>
+            </div>
+
+            <form class="edit-form" id="edit-profile-form">
+                
+                <div class="form-group">
+                    <label for="citizen-name">Citizen Name</label>
+                    <input type="text" id="citizen-name" placeholder="Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile-number">Registered Mobile Number</label>
+                    <input type="tel" id="mobile-number" placeholder="Mobile">
+                </div>
+
+                <div class="form-section-header">Location Details</div>
+
+                <div class="form-group">
+                    <label for="state-select">State</label>
+                    <div class="select-wrapper">
+                        <select id="state-select">
+                            <option value="">Select State</option>
+                        </select>
+                        <i class="fa-solid fa-caret-down select-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="city-select">City</label>
+                    <div class="select-wrapper">
+                        <select id="city-select" disabled>
+                            <option value="">Select State First</option>
+                        </select>
+                        <i class="fa-solid fa-caret-down select-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nagar-select">Nagar Parishad</label>
+                    <div class="select-wrapper">
+                        <select id="nagar-select" disabled>
+                            <option value="">Select City First</option>
+                        </select>
+                        <i class="fa-solid fa-caret-down select-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ward-select">Ward Number</label>
+                    <div class="select-wrapper">
+                        <select id="ward-select" disabled>
+                            <option value="">Select Nagar Parishad First</option>
+                        </select>
+                        <i class="fa-solid fa-caret-down select-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-id">User ID (Read Only)</label>
+                    <input type="text" id="user-id" readonly style="background-color: #eee;">
+                </div>
+
+                <button type="button" class="btn-save" id="save-btn">Save Changes</button>
+
+            </form>
+
+            <div class="bottom-spacer"></div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item">
+                <i class="fa-solid fa-house"></i><span>Home</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-list-ul"></i><span>Status</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-bell"></i><span>Notifications</span>
+            </div>
+            <div class="nav-item active">
+                <i class="fa-solid fa-user"></i><span>Profile</span>
+            </div>
+        </nav>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/editprofile.js"></script>
+    <script src="js/global-notifications.js"></script>
+</body>
+</html>

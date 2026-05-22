@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Complaint</title>
+    <link rel="stylesheet" href="css/registercomplaint.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <link rel="icon" href="assets/logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fa-solid fa-arrow-left" id="back-btn"></i>
+                <h1>Register a New Complaint</h1>
+            </div>
+            <div class="header-emblem">
+                <img src="assets/logo.png" alt="Logo" class="header-logo-img">
+            </div>
+        </header>
+
+        <main class="content-scroll">
+            
+            <h2 class="page-title">Complaint Registration – Ward-Level Governance</h2>
+
+            <form id="complaint-form">
+
+                <div class="form-section">
+                    <h3>Location Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="state-select">Select State <span class="required">*</span></label>
+                        <div class="select-wrapper">
+                            <select id="state-select">
+                                <option value="">Select State</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-state">State is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city-select">Select City <span class="required">*</span></label>
+                        <div class="select-wrapper">
+                            <select id="city-select" disabled>
+                                <option value="">Select State First</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-city">City is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nagar-select">Select Nagar Parishad / Municipal Body <span class="required">*</span></label>
+                        <div class="select-wrapper">
+                            <select id="nagar-select" disabled>
+                                <option value="">Select City First</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-nagar">Nagar Parishad is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ward-select">Select Ward Number <span class="required">*</span></label>
+                        <div class="select-wrapper">
+                            <select id="ward-select" disabled>
+                                <option value="">Select Nagar Parishad First</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-ward">Ward is required</small>
+                    </div>
+                </div>
+
+                <div class="form-section mt-3">
+                    
+                    <div class="form-group">
+                        <label for="department-select">Department <span class="required">*</span></label>
+                        <div class="select-wrapper">
+                            <select id="department-select">
+                                <option value="">Select Department</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-department">Department is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category-select">Issue Category <span class="required">*</span></label>
+                        <div class="select-wrapper">
+                            <select id="category-select" disabled>
+                                <option value="">Select Department First</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-category">Category is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issue-type-select">Issue Type / Sub-Category <span class="required">*</span></label>
+                        <div class="select-wrapper">
+                            <select id="issue-type-select" disabled>
+                                <option value="">Select Category First</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-issue-type">Issue Type is required</small>
+                    </div>
+
+                </div>
+
+                <div class="form-section mt-3 media-location-section">
+                    
+                    <input type="file" id="camera-input" accept="image/*" capture="environment" style="display: none;">
+                    
+                    <button type="button" class="btn-upload-photo" id="btn-trigger-camera">
+                        <i class="fa-solid fa-camera"></i>
+                        Upload Photo (Mandatory)
+                    </button>
+                    <small class="error-msg text-center" id="err-photo">Please capture/upload a photo</small>
+                    
+                    <div id="photo-preview-area" class="hidden">
+                        <img id="photo-preview" src="" alt="Preview">
+                        <span id="photo-name">Photo Captured</span>
+                    </div>
+
+                    <div class="gps-container">
+                        <div class="gps-info">
+                            <i class="fa-solid fa-circle-check icon-pending" id="gps-icon"></i>
+                            <div class="gps-text">
+                                <span class="gps-label">Auto GPS Location:</span>
+                                <span id="gps-coords">Not Captured Yet</span>
+                                <input type="hidden" id="lat-input">
+                                <input type="hidden" id="lng-input">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-capture-location" id="btn-capture-map">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Capture Location
+                        </button>
+                    </div>
+                    <small class="error-msg text-center" id="err-gps">Live GPS location is required</small>
+
+                    <div class="form-group mt-3">
+                        <label for="description">Description <span class="required">*</span></label>
+                        <textarea id="description" placeholder="Describe the issue in detail..." rows="3"></textarea>
+                        <small class="error-msg" id="err-description">Description is required</small>
+                    </div>
+
+                </div>
+
+                <div class="submit-container mt-4">
+                    <button type="submit" class="btn-submit" id="submit-btn">Submit Complaint</button>
+                </div>
+
+            </form>
+
+            <div class="bottom-spacer"></div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item">
+                <i class="fa-solid fa-house"></i><span>Home</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-list-ul"></i><span>Status</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-bell"></i><span>Notifications</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-user"></i><span>Profile</span>
+            </div>
+        </nav>
+
+        <div class="modal-overlay" id="success-modal">
+            <div class="modal-box">
+                <div class="modal-icon success"><i class="fa-solid fa-circle-check"></i></div>
+                <h3>Complaint Registered!</h3>
+                <p>Your issue has been successfully logged.</p>
+                <div class="spinner-border" id="redirect-spinner"></div>
+                <p style="font-size: 0.8rem; margin-top: 10px; color: #888;">Redirecting to details...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/registercomplaint.js"></script>
+    <script src="js/global-notifications.js"></script>
+</body>
+</html>

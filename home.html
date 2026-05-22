@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Governance - Public Grievance Redressal</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+<link rel="icon" href="assets/logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Smart governance : Design of a centralized digital platform for public grievance redressal and monitoring</h1>
+            </div>
+            <div class="header-emblem">
+                <img src="assets/logo.png" alt="Smart Governance Logo" class="header-logo-img">
+            </div>
+        </header>
+
+        <main class="content-scroll">
+            
+            <div class="welcome-section">
+                <h2>Welcome, RAJESH KUMAR</h2>
+                <i class="fa-solid fa-circle-user profile-icon"></i>
+            </div>
+
+            <div class="action-section">
+                <button class="register-btn" id="register-btn">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    Register a New Complaint
+                </button>
+            </div>
+
+            <div class="section-title">Your Dashboard</div>
+            <div class="dashboard-stats">
+                <div class="stat-card blue">
+                    <div class="stat-number" id="stat-total">-</div>
+                    <div class="stat-label">Total<br>Complaints</div>
+                    <i class="fa-solid fa-file-lines stat-icon"></i>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-number" id="stat-resolved">-</div>
+                    <div class="stat-label">Resolved</div>
+                    <i class="fa-solid fa-circle-check stat-icon"></i>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-number" id="stat-pending">-</div>
+                    <div class="stat-label">Pending</div>
+                    <i class="fa-solid fa-clock stat-icon"></i>
+                </div>
+            </div>
+
+            <div class="section-title">Recent Activity</div>
+            
+            <div id="recent-activity-container">
+                <div style="text-align:center; padding:20px; color:#666;">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Loading recent activity...
+                </div>
+            </div>
+
+            <div class="bottom-spacer"></div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" id="nav-status">
+                <i class="fa-solid fa-list-ul"></i>
+                <span>Status</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+
+    </div>
+    <script src="js/config.js"></script>
+
+    <script src="js/home.js"></script>
+    <script src="js/global-notifications.js"></script>
+</body>
+</html>

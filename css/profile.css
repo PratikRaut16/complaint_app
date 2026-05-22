@@ -1,0 +1,416 @@
+/* --- Reset & Global Variables --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+:root {
+    --primary-blue: #1C4481;
+    --bg-gray: #F2F4F7;
+    --white: #ffffff;
+    --text-dark: #333;
+    --text-light: #555;
+    
+    /* Stats Colors */
+    --dash-blue: #337AB7;
+    --dash-green: #5CB85C;
+    --dash-orange: #F0AD4E;
+    
+    /* Action Colors */
+    --icon-blue: #1C4481;
+    --icon-red: #D9534F;
+}
+
+body {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- App Container --- */
+.app-container {
+    background-color: var(--white); /* White bg for profile mainly */
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    max-height: 900px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* --- Header (Slim Version) --- */
+.app-header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.header-left i {
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.header-left h1 {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.header-logo-img {
+    height: 35px;
+    width: auto;
+}
+/* --- Main Content --- */
+.content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+    background-color: var(--bg-gray);
+    padding-bottom: 80px;
+}
+
+/* Profile Header (Icon & Name) */
+.profile-header-section {
+    background-color: var(--white);
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-img-container {
+    width: 90px;
+    height: 90px;
+    background-color: #7AA2E3; /* Light Blue circle */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    color: white;
+    font-size: 3rem;
+}
+
+.profile-text .label {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 2px;
+    display: block;
+}
+
+.user-name {
+    font-size: 1.4rem;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.user-phone {
+    font-size: 1.2rem;
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+/* Info Card */
+.info-card {
+    background-color: #E6EBF2; /* Light blue-grey bg */
+    margin: 15px;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.card-title {
+    color: var(--dash-blue);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.key {
+    color: #555;
+    flex: 1;
+}
+
+.value {
+    color: #000;
+    font-weight: 500;
+    text-transform: uppercase;
+    flex: 1.2;
+    text-align: right;
+}
+
+/* Stats */
+.section-label {
+    padding: 0 20px;
+    color: var(--dash-blue);
+    font-weight: 500;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.dashboard-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    flex: 1;
+    border-radius: 8px;
+    padding: 12px 8px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stat-card.blue { background-color: var(--dash-blue); }
+.stat-card.green { background-color: var(--dash-green); }
+.stat-card.orange { background-color: var(--dash-orange); }
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+    z-index: 2;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    line-height: 1.2;
+    z-index: 2;
+}
+
+.stat-icon {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+/* Actions Menu */
+.actions-section {
+    padding: 0 15px;
+}
+
+.actions-section .section-label {
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-list {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.action-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.action-item:last-child {
+    border-bottom: none;
+}
+
+.action-item:active {
+    background-color: #f5f5f5;
+}
+
+.action-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--primary-blue);
+}
+
+.action-item.logout .action-left {
+    color: var(--icon-red);
+}
+
+.icon-blue { color: var(--icon-blue); font-size: 1.1rem; }
+.icon-red { color: var(--icon-red); font-size: 1.1rem; }
+
+.arrow {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+/* --- Bottom Navigation --- */
+.bottom-nav {
+    height: 65px;
+    background-color: var(--primary-blue);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #8faad4;
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+}
+
+.nav-item.active {
+    color: var(--white);
+}
+
+/* ... [Keep all your existing CSS above this line] ... */
+
+/* --- Custom Logout Modal Styles --- */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+/* Modal Box */
+.modal-box {
+    background-color: var(--white);
+    width: 85%;
+    max-width: 320px;
+    padding: 25px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-icon i {
+    font-size: 2.5rem;
+    color: var(--icon-red);
+    margin-bottom: 15px;
+}
+
+.modal-box h3 {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.modal-box p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Modal Buttons */
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.modal-buttons button:active {
+    transform: scale(0.95);
+}
+
+.btn-no {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.btn-yes {
+    background-color: var(--icon-red);
+    color: white;
+}
+
+
+/* --- Responsive --- */
+@media screen and (min-width: 481px) {
+    .app-container {
+        height: 90vh;
+        border-radius: 20px;
+        margin: 20px;
+    }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration</title>
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+<link rel="icon" href="assets/logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Smart governance : Design of a centralized digital platform</h1>
+            </div>
+            <div class="header-emblem">
+            <img src="assets/logo.png" alt="App Logo" class="emblem-img">
+        </div>
+        </header>
+
+        <main class="content-scroll">
+            
+            <div class="logo-section">
+                <img src="assets/logo.png" alt="App Logo" class="main-logo">
+            </div>
+
+            <h2 class="page-title">Citizen Registration</h2>
+
+            <div class="register-card">
+                
+                <form id="register-form">
+
+                    <div class="form-section-label">Personal Details</div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>First Name <span class="req">*</span></label>
+                            <input type="text" id="fname" placeholder="First Name">
+                            <small class="error-msg" id="err-fname">First Name is required</small>
+                        </div>
+                        <div class="form-group half">
+                            <label>Last Name <span class="req">*</span></label>
+                            <input type="text" id="lname" placeholder="Last Name">
+                            <small class="error-msg" id="err-lname">Last Name is required</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth <span class="req">*</span></label>
+                        <input type="date" id="dob">
+                        <small class="error-msg" id="err-dob">Date of Birth is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender <span class="req">*</span></label>
+                        <div class="radio-group" id="gender-group">
+                            <label class="radio-label"><input type="radio" name="gender" value="Male"> Male</label>
+                            <label class="radio-label"><input type="radio" name="gender" value="Female"> Female</label>
+                            <label class="radio-label"><input type="radio" name="gender" value="Other"> Other</label>
+                        </div>
+                        <small class="error-msg" id="err-gender">Please select a gender</small>
+                    </div>
+
+                    <div class="form-section-label">Contact & Security</div>
+
+                    <div class="form-group">
+                        <label>Mobile Number <span class="req">*</span></label>
+                        <div class="mobile-input-wrapper" id="mobile-wrapper">
+                            <span class="prefix">+91</span>
+                            <input type="tel" id="mobile" placeholder="Enter Mobile Number" maxlength="10">
+                        </div>
+                        <small class="error-msg" id="err-mobile">Valid mobile number is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address <span class="req">*</span></label>
+                        <input type="email" id="email" placeholder="Enter Email">
+                        <small class="error-msg" id="err-email">Email is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password <span class="req">*</span></label>
+                        <div class="password-input-wrapper" id="password-wrapper">
+                            <input type="password" id="password" placeholder="Enter Password">
+                            <i class="fa-solid fa-eye-slash toggle-password" id="toggle-password"></i>
+                        </div>
+                        <small class="error-msg" id="err-password">Password is required</small>
+                    </div>
+
+                    <div class="form-section-label">Location Details</div>
+
+                    <div class="form-group">
+                        <label for="state">Select State <span class="req">*</span></label>
+                        <div class="select-wrapper" id="wrapper-state">
+                            <select id="state">
+                                <option value="">Select State</option>
+                            </select>
+                            <i class="fa-solid fa-caret-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-state">State is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">Select City <span class="req">*</span></label>
+                        <div class="select-wrapper" id="wrapper-city">
+                            <select id="city" disabled>
+                                <option value="">Select State First</option>
+                            </select>
+                            <i class="fa-solid fa-caret-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-city">City is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nagar">Select Nagar Parishad <span class="req">*</span></label>
+                        <div class="select-wrapper" id="wrapper-nagar">
+                            <select id="nagar" disabled>
+                                <option value="">Select City First</option>
+                            </select>
+                            <i class="fa-solid fa-caret-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-nagar">Nagar Parishad is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ward">Select Ward Number <span class="req">*</span></label>
+                        <div class="select-wrapper" id="wrapper-ward">
+                            <select id="ward" disabled>
+                                <option value="">Select Nagar Parishad First</option>
+                            </select>
+                            <i class="fa-solid fa-caret-down select-arrow"></i>
+                        </div>
+                        <small class="error-msg" id="err-ward">Ward is required</small>
+                    </div>
+
+                    <button type="button" class="btn-register" id="register-btn">Register</button>
+
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="login.html">Login Here</a></p>
+                    </div>
+
+                </form>
+            </div>
+            <div class="bottom-spacer"></div>
+        </main>
+
+        <div class="modal-overlay" id="success-modal">
+            <div class="modal-box">
+                <div class="modal-icon success"><i class="fa-solid fa-circle-check"></i></div>
+                <h3>Registration Successful!</h3>
+                <p>Your account has been created.</p>
+                <button class="btn-modal-ok" id="btn-modal-ok">Login Now</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="js/config.js"></script>
+
+    <script src="js/register.js"></script>
+    <script src="js/global-notifications.js"></script>
+</body>
+</html>

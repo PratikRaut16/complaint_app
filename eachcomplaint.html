@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details</title>
+    <link rel="stylesheet" href="css/eachcomplaint.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <link rel="icon" href="assets/logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fa-solid fa-arrow-left" id="back-btn"></i>
+                <h1 id="header-title">Complaint Details: Loading...</h1>
+            </div>
+            <div class="header-right">
+                <i class="fa-solid fa-landmark"></i> 
+            </div>
+        </header>
+
+        <main class="content-scroll">
+            
+            <div class="status-banner" id="status-banner">
+                <i class="fa-solid fa-clock" id="status-icon"></i>
+                <span id="status-text">Status: Fetching...</span>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Complaint Information</h2>
+                <div class="info-row">
+                    <i class="fa-solid fa-building icon-category"></i>
+                    <p><strong>Department:</strong> <span id="info-department">Loading...</span></p>
+                </div>
+                <div class="info-text">
+                    <p><strong>Issue Category:</strong> <span id="info-category">Loading...</span></p>
+                    <p><strong>Issue Type:</strong> <span id="info-issue-type">Loading...</span></p>
+                    <p><strong>Location:</strong> <span id="info-location">Loading...</span></p>
+                    <p style="display: flex; align-items: center; flex-wrap: wrap; gap: 5px;">
+                        <strong>Geo Location:</strong> <span id="info-geo">Loading...</span>
+                        <span id="map-button-container"></span>
+                    </p>
+                    <p><strong>Date Submitted:</strong> <span id="info-date">Loading...</span></p>
+                    <p class="description"><strong>Description:</strong> "<span id="info-description">Loading...</span>"</p>
+                </div>
+            </div>
+
+            <div class="card" id="media-card" style="display: none;">
+                <h2 class="card-title">Attached Media</h2>
+                <div class="media-container">
+                    <div class="thumbnail" style="cursor: pointer;">
+                        <div class="img-placeholder">
+                            <img id="complaint-image" src="" alt="Evidence">
+                            <div class="camera-overlay">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </div>
+                        </div>
+                        <span>Photo 1 (Evidence)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Timeline & Activity</h2>
+                <div class="timeline" id="timeline-container">
+                    <p style="font-size: 0.9rem; color: #666;">Loading timeline...</p>
+                </div>
+            </div>
+
+            <div class="resolution-section">
+                <button class="btn-primary" id="follow-up-btn">Add Follow-up Comment</button>
+            </div>
+
+            <div class="bottom-spacer"></div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item">
+                <i class="fa-solid fa-house"></i><span>Home</span>
+            </div>
+            <div class="nav-item active">
+                <i class="fa-solid fa-list-ul"></i><span>Status</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-bell"></i><span>Notifications</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-user"></i><span>Profile</span>
+            </div>
+        </nav>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/eachcomplaint.js"></script>
+    <script src="js/global-notifications.js"></script>
+</body>
+</html>

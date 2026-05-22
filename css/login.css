@@ -1,0 +1,332 @@
+/* --- Reset & Global Variables --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+:root {
+    --primary-blue: #1C4481;
+    --bg-gray: #F2F4F7;
+    --white: #ffffff;
+    --text-dark: #333;
+    --input-border: #ccc;
+    --input-bg-prefix: #e9ecef;
+}
+
+body {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- App Container --- */
+.app-container {
+    background-color: var(--bg-gray);
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    max-height: 900px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* --- Header --- */
+.app-header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 10px 15px; /* Slimmer padding for consistency */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.header-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.header-content h1 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.3;
+    max-width: 280px;
+}
+
+/* UPDATED: Header Logo Image Styles */
+.header-logo-img {
+    max-height: 50px; /* Constrains height to fit slim header */
+    width: auto;
+    margin-left: 10px;
+}
+
+/* --- Main Content --- */
+.content-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+    padding-top: 40px; 
+    padding-left: 20px;
+    padding-right: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Logo Section */
+.logo-section {
+    margin-bottom: 25px;
+}
+
+.main-logo {
+    width: 90px;
+    height: auto;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
+}
+
+/* --- Login Card --- */
+.login-card {
+    background-color: var(--white);
+    width: 100%;
+    border-radius: 12px;
+    padding: 25px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.login-card h2 {
+    color: #000;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Form Groups */
+.form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+/* Custom Input Styling */
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary-blue);
+}
+
+/* Mobile Input Wrapper (+91 Box) */
+.mobile-input-wrapper {
+    display: flex;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.prefix {
+    background-color: var(--input-bg-prefix);
+    padding: 12px;
+    font-weight: 500;
+    color: #333;
+    border-right: 1px solid var(--input-border);
+    display: flex;
+    align-items: center;
+}
+
+.mobile-input-wrapper input {
+    border: none;
+    border-radius: 0;
+}
+
+/* Password Wrapper (Eye Icon) */
+.password-input-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #777;
+    cursor: pointer;
+}
+
+/* Login Button */
+.btn-login {
+    width: 100%;
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-login:active {
+    background-color: #153260;
+}
+
+/* Links Footer */
+.form-footer {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.link-forgot {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.link-register {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.link-register a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Decorative Sparkle */
+.bg-decoration {
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ... [Keep your existing CSS] ... */
+
+/* --- Validation Error Styles --- */
+
+.error-msg {
+    color: #d32f2f; /* Red color */
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none; /* Hidden by default */
+    font-weight: 500;
+}
+
+/* Class to show the error message */
+.error-msg.visible {
+    display: block;
+}
+
+/* Class to turn the input border red */
+.input-error {
+    border-color: #d32f2f !important;
+    background-color: #fff8f8; /* Light red background */
+}
+
+/* ... [Keep all your existing CSS] ... */
+
+/* --- Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(4px); /* Blur background */
+}
+
+/* Modal Animation */
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-box {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    width: 85%;
+    max-width: 300px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy effect */
+}
+
+.modal-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    color: #28a745;
+}
+
+.modal-box h3 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+.modal-box p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+/* Simple Spinner */
+.spinner-border {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid #e9ecef;
+    border-right-color: var(--primary-blue);
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Responsive --- */
+@media screen and (min-width: 481px) {
+    .app-container {
+        height: 90vh;
+        border-radius: 20px;
+        margin: 20px;
+    }
+}

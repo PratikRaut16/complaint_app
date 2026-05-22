@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+<link rel="icon" href="assets/logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fa-solid fa-arrow-left" id="back-btn"></i>
+                <h1>Profile</h1>
+            </div>
+            <div class="header-emblem">
+                <img src="assets/logo.png" alt="Logo" class="header-logo-img">
+            </div>
+        </header>
+
+        <main class="content-scroll">
+            
+            <div class="profile-header-section">
+                <div class="profile-img-container">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-text">
+                    <span class="label">Citizen Name:</span>
+                    <h2 class="user-name">Loading...</h2>
+                    <span class="label">Registered Mobile Number:</span>
+                    <h3 class="user-phone">Loading...</h3>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-title">
+                    <i class="fa-solid fa-id-card"></i>
+                    <span>Personal Information</span>
+                </div>
+                <div class="info-grid">
+                    
+                    <div class="info-row">
+                        <span class="key">State:</span>
+                        <span class="value" id="disp-state">--</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="key">City:</span>
+                        <span class="value" id="disp-city">--</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="key">Nagar Parishad:</span>
+                        <span class="value" id="disp-nagar">--</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="key">Ward Number:</span>
+                        <span class="value" id="disp-ward">--</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="key">User ID:</span>
+                        <span class="value" id="disp-userid">--</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section-label">Complaint Summary</div>
+            <div class="dashboard-stats">
+                <div class="stat-card blue">
+                    <div class="stat-number" id="prof-stat-total">-</div>
+                    <div class="stat-label">Total<br>Complaints</div>
+                    <i class="fa-solid fa-file-lines stat-icon"></i>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-number" id="prof-stat-resolved">-</div>
+                    <div class="stat-label">Resolved<br>Complaints</div>
+                    <i class="fa-solid fa-circle-check stat-icon"></i>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-number" id="prof-stat-pending">-</div>
+                    <div class="stat-label">Pending<br>Complaints</div>
+                    <i class="fa-solid fa-clock stat-icon"></i>
+                </div>
+            </div>
+            <div class="actions-section">
+                <div class="section-label">Actions</div>
+                <div class="action-list">
+                    <div class="action-item" id="btn-my-complaints">
+                        <div class="action-left"><i class="fa-solid fa-clipboard-check icon-blue"></i><span>My Complaints</span></div>
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-left"><i class="fa-solid fa-pen icon-blue"></i><span>Edit Profile</span></div>
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="action-item logout" id="btn-logout">
+                        <div class="action-left"><i class="fa-solid fa-right-from-bracket icon-red"></i><span>Logout</span></div>
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-spacer"></div>
+        </main>
+
+        <div class="modal-overlay" id="logout-modal">
+            <div class="modal-box">
+                <div class="modal-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+                <h3>Logout?</h3>
+                <p>Are you sure you want to log out?</p>
+                <div class="modal-buttons">
+                    <button class="btn-no" id="modal-no">No</button>
+                    <button class="btn-yes" id="modal-yes">Yes</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item">
+                <i class="fa-solid fa-house"></i><span>Home</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-list-ul"></i><span>Status</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-bell"></i><span>Notifications</span>
+            </div>
+            <div class="nav-item active">
+                <i class="fa-solid fa-user"></i><span>Profile</span>
+            </div>
+        </nav>
+
+    </div>
+    <script src="js/config.js"></script>
+
+    <script src="js/profile.js"></script>
+    <script src="js/global-notifications.js"></script>
+</body>
+</html>

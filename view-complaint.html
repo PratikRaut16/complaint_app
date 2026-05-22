@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Complaint | Smart Governance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/view-complaint.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-left">
+            <div class="brand-container">
+                <img src="assets/logo.png" alt="Logo" class="header-logo">
+                <h1>Smart Governance</h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=fff&color=1a4a7c" alt="Admin" class="avatar">
+                <span>Welcome, <strong>Admin</strong></span>
+                <i class="fas fa-sign-out-alt logout-icon" id="logoutBtn"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <aside class="sidebar">
+            <nav class="side-nav">
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="complaints.html" class="nav-item active"><i class="fas fa-file-lines"></i> Complaints</a>
+                <a href="#" class="nav-item"><i class="fas fa-users"></i> Users</a>
+                <a href="#" class="nav-item"><i class="fas fa-sitemap"></i> Departments</a>
+                <a href="#" class="nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <div class="view-header">
+                <h2 id="titleNumber">View Complaint: Loading...</h2>
+            </div>
+
+            <div class="detail-card">
+                <div class="card-header-dark">
+                    <h3>Complaint Details</h3>
+                </div>
+
+                <div class="card-body">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Complaint Number:</span>
+                            <span class="value" id="displayCompNo">---</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Issue Category:</span>
+                            <span class="value" id="displayCategory">---</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Status:</span> 
+                            <span id="displayStatus" class="status-pill">---</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Issue Type:</span>
+                            <span class="value" id="displayIssueType">---</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Citizen Name:</span>
+                            <span class="value" id="displayCitizen">---</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Department:</span>
+                            <span class="value" id="displayDept">---</span>
+                        </div>
+                        
+                        <div class="info-item full-width">
+                            <span class="label">Geo-Location:</span>
+                            <span class="value">
+                                <span id="lat">0.0</span>, <span id="lng">0.0</span>
+                                <button class="btn-map" id="openMap">
+                                    <i class="fas fa-map-marker-alt"></i> View on Map
+                                </button>
+                            </span>
+                        </div>
+
+                        <div class="info-item full-width">
+                            <span class="label">Location Address:</span>
+                            <span class="value" id="displayAddress">---</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Contact:</span>
+                            <span class="value" id="displayContact">---</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Priority:</span>
+                            <span class="value" id="displayPriority">---</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Date Submitted:</span>
+                            <span class="value" id="displayDate">---</span>
+                        </div>
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <div class="description-section">
+                        <h4>Description</h4>
+                        <p id="displayDesc">"No description provided."</p>
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <div class="media-section">
+                        <h4>Attached Media</h4>
+                        <div class="media-container" id="imageGallery"></div>
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <div class="timeline-section">
+                        <div class="timeline-header">
+                            <h4>Action Panel</h4>
+                            <div class="timeline-actions">
+                                <button class="btn-action">Update Status</button>
+                                <button class="btn-action" id="assignDeptBtn">Assign Department</button>
+                                <button class="btn-action" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <i class="fas fa-sign-out-alt modal-icon-warning"></i>
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to log out of the Smart Governance Admin Portal?</p>
+            <div class="modal-footer">
+                <button id="cancel-logout" class="btn-cancel">No, Stay</button>
+                <button id="confirm-logout" class="btn-confirm-logout">Yes, Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="statusModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header-blue">
+                <h3>Update Status</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Select New Status</label>
+                    <select id="newStatusSelect" class="styled-select-large">
+                        <option value="OPEN">OPEN</option>
+                        <option value="ASSIGNED">ASSIGNED</option>
+                        <option value="IN_PROGRESS">IN_PROGRESS</option>
+                        <option value="RESOLVED">RESOLVED</option>
+                        <option value="CLOSED">CLOSED</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer-flex">
+                <button class="btn-cancel" id="closeStatusModal">Cancel</button>
+                <button class="btn-update-status" id="submitStatusUpdate">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="assign-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Assign Department</h3>
+                <span class="close-modal" id="closeAssignModalCross">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="status-indicator">
+                    <strong>Current Status:</strong> 
+                    <span class="status-pill-pending">Pending</span>
+                </div>
+                <form id="assign-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Select Department/Role <span class="required">*</span></label>
+                            <select id="assign-dept" required>
+                                <option value="Public Works">Public Works</option>
+                                <option value="Sanitation">Sanitation</option>
+                                <option value="Water Dept.">Water Dept.</option>
+                                <option value="Nagar Sevak">Nagar Sevak</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Officer/Staff <span class="required">*</span></label>
+                            <select id="assign-officer" required>
+                                <option value="Rajesh Kumar">Rajesh Kumar (Officer)</option>
+                                <option value="Amit Singh">Amit Singh (Nagar Sevak)</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="closeAssignModalBtn">Cancel</button>
+                <button type="submit" form="assign-form" class="btn-assign">Assign</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="update-success-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content animate-pop">
+            <i class="fas fa-check-circle" style="color: #2ecc71; font-size: 4rem;"></i>
+            <h3>Successful</h3>
+            <p>Action has been completed successfully.</p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/view-complaint.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+/* Color Palette */
+:root {
+    --primary-blue: #1a4a7c;
+    --sidebar-light: #e3f2fd;
+    --bg-gray: #f0f4f8;
+    --white: #ffffff;
+    --pending-orange: #e67e22;
+    --progress-blue: #3498db;
+    --resolved-green: #2ecc71;
+}
+
+/* Reset and Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-gray);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header Styles */
+.main-header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 10px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo {
+    height: 35px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.avatar {
+    width: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--white);
+}
+
+.logout-icon {
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.logout-icon:hover {
+    color: #ff8a80;
+}
+
+/* Sidebar and Main Layout */
+.layout-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-light);
+    border-right: 1px solid #cfd8dc;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.nav-item.active {
+    background-color: #bbdefb;
+    border-right: 5px solid var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.nav-item i {
+    width: 30px;
+    color: var(--primary-blue);
+}
+
+/* Content Area */
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.complaints-container-card {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.table-title-header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 12px 20px;
+}
+
+/* Action Bar Styles */
+.action-row {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 400px;
+}
+
+.search-wrapper i {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    color: #aaa;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 8px 12px 8px 38px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.filter-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #ddd;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+.filter-box select, .styled-select {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Table Design */
+.table-responsive {
+    padding: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #e3f2fd;
+    color: #333;
+    padding: 12px;
+    text-align: left;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #dee2e6;
+}
+
+td {
+    padding: 12px;
+    font-size: 0.9rem;
+    color: #444;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+/* Status Badges */
+.status-pill {
+    padding: 5px 15px;
+    border-radius: 20px;
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 100px;
+    text-align: center;
+}
+
+.bg-pending { background-color: var(--pending-orange); }
+.bg-progress { background-color: var(--progress-blue); }
+.bg-resolved { background-color: var(--resolved-green); }
+
+/* Actions */
+.btn-action {
+    cursor: pointer;
+    margin: 0 5px;
+    font-size: 1.1rem;
+}
+
+.edit-icon { color: var(--progress-blue); }
+.delete-icon { color: #e74c3c; }
+
+/* Pagination */
+.pagination-footer {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pagination-footer button {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    background: var(--white);
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.pagination-footer button.active {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border-color: var(--primary-blue);
+}
+
+/* ... Keep all your existing CSS and add this line at the bottom ... */
+
+.view-icon { color: var(--primary-blue); } /* Eye icon matches header color */
+.edit-icon { color: var(--progress-blue); }
+.delete-icon { color: #e74c3c; }
+
+/* Ensure the icons have enough spacing */
+.btn-action {
+    cursor: pointer;
+    margin: 0 8px; /* Slightly increased margin for 3 icons */
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+}
+
+.btn-action:hover {
+    transform: scale(1.2);
+}
+
+/* Logout Modal Specific Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-icon-warning {
+    font-size: 3rem;
+    color: #1a4a7c;
+    margin-bottom: 15px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-cancel {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    background-color: #f8f9fa;
+    color: #333;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-confirm-logout {
+    padding: 10px 20px;
+    border: none;
+    background-color: #e74c3c;
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-confirm-logout:hover {
+    background-color: #c0392b;
+}

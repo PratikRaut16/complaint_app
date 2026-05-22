@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints</title>
+    <link rel="stylesheet" href="css/mycomplaints.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <link rel="icon" href="assets/logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fa-solid fa-arrow-left" id="back-btn"></i>
+                <h1>My Complaints</h1>
+            </div>
+            <div class="header-emblem">
+                <img src="assets/logo.png" alt="Logo" class="header-logo-img" style="height: 35px; width: auto;">
+            </div>
+        </header>
+
+        <main class="content-scroll" id="complaints-container">
+            <div style="text-align:center; padding:40px; color:#666;">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size:2rem;"></i>
+                <p style="margin-top:10px;">Loading your complaints...</p>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item active">
+                <i class="fa-solid fa-list-ul"></i>
+                <span>Status</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+
+        <div class="modal-overlay" id="delete-modal">
+            <div class="modal-box">
+                <div class="modal-icon warning"><i class="fa-solid fa-trash-can"></i></div>
+                <h3>Delete Complaint</h3>
+                <p>Are you sure you want to delete this complaint? This action cannot be undone.</p>
+                <div class="modal-actions">
+                    <button class="btn-cancel" id="btn-cancel-delete">No</button>
+                    <button class="btn-confirm-delete" id="btn-confirm-delete">Yes, Delete</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/mycomplaints.js"></script>
+    <script src="js/global-notifications.js"></script>
+</body>
+</html>

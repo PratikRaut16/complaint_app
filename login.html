@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Login</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+<link rel="icon" href="assets/logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Smart governance : Design of a centralized digital platform for public grievance redressal and monitoring</h1>
+            </div>
+            <div class="header-emblem">
+                <img src="assets/logo.png" alt="Logo" class="header-logo-img">
+            </div>
+        </header>
+
+        <main class="content-center">
+            
+            <div class="logo-section">
+                <img src="assets/logo.png" alt="App Logo" class="main-logo">
+            </div>
+
+            <div class="login-card">
+                <h2>Citizen Login</h2>
+
+                <form id="login-form">
+                    
+                    <div class="form-group">
+                        <label for="mobile">Registered Mobile Number</label>
+                        <div class="mobile-input-wrapper" id="mobile-wrapper">
+                            <span class="prefix">+91</span>
+                            <input type="tel" id="mobile" placeholder="Enter Mobile Number" maxlength="10">
+                        </div>
+                        <small class="error-msg" id="error-mobile">Mobile number is required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-input-wrapper" id="password-wrapper">
+                            <input type="password" id="password" placeholder="Enter Password">
+                            <i class="fa-solid fa-eye-slash toggle-password" id="toggle-password"></i>
+                        </div>
+                        <small class="error-msg" id="error-password">Password is required</small>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="login-btn">Login</button>
+
+                    <div class="form-footer">
+                        <a href="#" class="link-forgot">Forgot Password?</a>
+                        <p class="link-register">New User? <a href="register.html">Register Here</a></p>
+                    </div>
+
+                </form>
+            </div>
+
+        </main>
+        
+        <div class="bg-decoration"></div>
+
+        <div class="modal-overlay" id="login-success-modal">
+            <div class="modal-box">
+                <div class="modal-icon success">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3>Login Successful!</h3>
+                <p>Redirecting to Dashboard...</p>
+                <div class="spinner-border"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/global-notifications.js"></script>
+</body>
+</html>
